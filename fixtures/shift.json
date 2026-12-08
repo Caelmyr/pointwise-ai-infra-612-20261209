@@ -1,0 +1,13 @@
+{
+  "initial": {"gain": 0, "bias": 0, "velocity_gain": -3, "velocity_bias": 3}, "scale": 8,
+  "rounds": [
+    {"rows": [[1, -5], [1, -9], [1, 47], [1, 8]], "requests": [
+      {"id": "site", "min_step": 1, "until": 0, "inputs": [0, 1]},
+      {"id": "site", "min_step": 2, "until": 2, "inputs": [-1, 1]},
+      {"id": "expire", "min_step": 2, "until": 1, "inputs": [1]},
+      {"id": "later", "min_step": 8, "until": 7, "inputs": [0]}]},
+    {"rows": [[1, 11], [2, 1000]], "requests": [{"id": "old", "min_step": 1, "until": 1, "inputs": [2]}]},
+    {"rows": [[1, 22], [-1, 0]], "requests": [{"id": "now", "min_step": 2, "until": 2, "inputs": [1]}]},
+    {"rows": [[0, 10], [0, 0]], "requests": [{"id": "later", "min_step": 3, "until": 3, "inputs": [1]}]}
+  ]
+}
