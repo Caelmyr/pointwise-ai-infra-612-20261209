@@ -50,13 +50,17 @@ class Work:
         error = model.score(x) - target
         return Gradient(self, error * x, error)
 
-    def transport(self, gradient, scale):
+    def quantize(self, gain, bias, scale):
+        """One narrow-width transport judgment for a raw gradient row at a gear."""
         self.checks += 1
-        gain = nearest(gradient.gain * scale, 8)
-        bias = nearest(gradient.bias * scale, 8)
+        gain = nearest(gain * scale, 8)
+        bias = nearest(bias * scale, 8)
         if -32 <= gain <= 31 and -32 <= bias <= 31:
             return gain, bias
         return None
+
+    def transport(self, gradient, scale):
+        return self.quantize(gradient.gain, gradient.bias, scale)
 
     def receipt(self):
         return {"evaluations": self.evaluations, "checks": self.checks, "peak": self.peak}
